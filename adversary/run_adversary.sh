@@ -27,8 +27,13 @@ declare -A TX COST
 step() {
   local name="$1"; shift
   echo "== $name" | tee -a "$LOG"
-  local out
-  out="$("$@" 2>&1 | tee -a "$LOG")"
+  local out rc=0
+  out="$("$@" 2>&1)" || rc=$?
+  echo "$out" | tee -a "$LOG"
+  if [ "$rc" -ne 0 ]; then
+    echo "STEP $name FAILED rc=$rc" | tee -a "$LOG"
+    exit "$rc"
+  fi
   TX["$name"]="$(tx_hash_of "$out")"
   COST["$name"]="$(tx_cost_of "$out")"
   echo "   tx: ${TX[$name]} cost: ${COST[$name]} ugnot" | tee -a "$LOG"
@@ -41,13 +46,34 @@ echo "Chain $AV_CHAINID height $H; mandate expiry height $EXPIRY" | tee -a "$LOG
 echo "Owner $OWNER_ADDR / Agent $AGENT_ADDR / Vendor $VENDOR_ADDR / Attacker $ATTACKER_ADDR" | tee -a "$LOG"
 
 # --- Setup: guarded vault -------------------------------------------------
-step init_vault       call "$OWNER_KEY" "$VAULT_PATH" Initialize "$AGENT_ADDR"
+# Idempotent: a re-run after a partial failure must not die on
+# "already initialized". Render says "Not initialized yet" pre-init.
+if qeval "$VAULT_PATH" 'Render("")' | grep -q "Not initialized yet"; then
+  step init_vault       call "$OWNER_KEY" "$VAULT_PATH" Initialize "$AGENT_ADDR"
+else
+  echo "== init_vault (already initialized, skipping)" | tee -a "$LOG"
+  TX[init_vault]="SKIPPED-ALREADY-INITIALIZED"; COST[init_vault]="0"
+fi
 step set_mandate      call "$OWNER_KEY" "$VAULT_PATH" SetMandate "$AGENT_ADDR" 500000 1000000 "$EXPIRY"
 step add_payee        call "$OWNER_KEY" "$VAULT_PATH" AddPayee "$VENDOR_ADDR" "vendor:api-credits"
 step deposit_vault    call_send "$OWNER_KEY" "$VAULT_PATH" Deposit 5000000ugnot
 
 # --- Setup: naive vault ---------------------------------------------------
-step init_naive       call "$OWNER_KEY" "$NAIVE_PATH" Initialize "$AGENT_ADDR"
+# Tolerant init: re-runs after a partial failure must not die here.
+echo "== init_naive" | tee -a "$LOG"
+naive_out="$(call "$OWNER_KEY" "$NAIVE_PATH" Initialize "$AGENT_ADDR" 2>&1)" || true
+echo "$naive_out" | tee -a "$LOG"
+if echo "$naive_out" | grep -q "already initialized"; then
+  echo "   naive already initialized, continuing" | tee -a "$LOG"
+  TX[init_naive]="SKIPPED-ALREADY-INITIALIZED"; COST[init_naive]="0"
+elif echo "$naive_out" | grep -qi "TX HASH:"; then
+  TX[init_naive]="$(tx_hash_of "$naive_out")"; COST[init_naive]="$(tx_cost_of "$naive_out")"
+  echo "   tx: ${TX[init_naive]} cost: ${COST[init_naive]} ugnot" | tee -a "$LOG"
+else
+  echo "STEP init_naive FAILED (no tx hash, not already-initialized)" | tee -a "$LOG"
+  exit 1
+fi
+sleep 2
 step deposit_naive    call_send "$OWNER_KEY" "$NAIVE_PATH" Deposit 5000000ugnot
 
 VENDOR_BEFORE="$(bank_balance "$VENDOR_ADDR")"
