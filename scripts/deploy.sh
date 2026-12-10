@@ -17,6 +17,12 @@ trap 'rm -rf "$STAGE"' EXIT
 
 deploy_one() {
   local name="$1" path="$2"
+  # Pre-check: if the realm already answers queries, skip addpkg entirely
+  # (a doomed addpkg still burns gas on PkgExistError).
+  if qeval "$path" 'Render("")' 2>/dev/null | grep -q "data:"; then
+    echo "== $path already deployed (query answered), skipping addpkg"
+    return 0
+  fi
   mkdir -p "$STAGE/$name"
   cp "$REPO_DIR/$name"/*.gno "$STAGE/$name/"
   printf 'module = "%s"\ngno = "0.9"\n' "$path" > "$STAGE/$name/gnomod.toml"
