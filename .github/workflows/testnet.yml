@@ -1,0 +1,78 @@
+name: Onyx testnet deploy + adversary run
+
+# Runs the full AgentVault testnet deployment from a GitHub runner
+# (clean network egress). Prerequisites:
+#   1. Repo secrets AV_OWNER_MNEMONIC / AV_AGENT_MNEMONIC /
+#      AV_VENDOR_MNEMONIC / AV_ATTACKER_MNEMONIC set to the testnet-only
+#      key mnemonics (throwaway keys; testnet GNOT has no real value).
+#   2. Owner + agent addresses funded from https://faucet.gno.land
+#      (Onyx faucet; owner needs ~50 GNOT, agent ~20 GNOT).
+# Then: Actions -> this workflow -> Run workflow. Results land as a
+# workflow artifact and are committed back as adversary/results-onyx-1.md.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  testnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Gno toolchain v1.8.0 (from source)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh -o /tmp/install.sh
+          sh /tmp/install.sh --from-source --version v1.8.0
+          echo "$HOME/.gno/bin" >> "$GITHUB_PATH"
+          echo "GNOROOT=$HOME/.gno/src" >> "$GITHUB_ENV"
+
+      - name: Restore test keys
+        env:
+          AV_OWNER_MNEMONIC: ${{ secrets.AV_OWNER_MNEMONIC }}
+          AV_AGENT_MNEMONIC: ${{ secrets.AV_AGENT_MNEMONIC }}
+          AV_VENDOR_MNEMONIC: ${{ secrets.AV_VENDOR_MNEMONIC }}
+          AV_ATTACKER_MNEMONIC: ${{ secrets.AV_ATTACKER_MNEMONIC }}
+        run: |
+          export PATH="$HOME/.gno/bin:$PATH"
+          mkdir -p ../keys
+          for pair in "av-owner:$AV_OWNER_MNEMONIC" "av-agent:$AV_AGENT_MNEMONIC" "av-vendor:$AV_VENDOR_MNEMONIC" "av-attacker:$AV_ATTACKER_MNEMONIC"; do
+            name="${pair%%:*}"; mnemonic="${pair#*:}"
+            printf 'agentvault-test\nagentvault-test\n%s\n' "$mnemonic" | gnokey add -home ../keys -insecure-password-stdin -recover "$name"
+          done
+          gnokey list -home ../keys
+
+      - name: Check faucet funding
+        run: |
+          export PATH="$HOME/.gno/bin:$PATH"
+          source scripts/common.sh
+          export AV_REMOTE=https://rpc.onyx.testnets.gno.land:443 AV_CHAINID=onyx-1
+          echo "owner $OWNER_ADDR balance $(bank_balance "$OWNER_ADDR") ugnot"
+          echo "agent $AGENT_ADDR balance $(bank_balance "$AGENT_ADDR") ugnot"
+
+      - name: Deploy realms to Onyx
+        env:
+          AV_REMOTE: https://rpc.onyx.testnets.gno.land:443
+          AV_CHAINID: onyx-1
+        run: scripts/deploy.sh
+
+      - name: Run adversary suite on Onyx
+        env:
+          AV_REMOTE: https://rpc.onyx.testnets.gno.land:443
+          AV_CHAINID: onyx-1
+        run: adversary/run_adversary.sh
+
+      - name: Commit results
+        run: |
+          git config user.name "agentvault-ci"
+          git config user.email "agentvault-ci@users.noreply.github.com"
+          git add adversary/results-onyx-1.md adversary/results-onyx-1.json adversary/run-onyx-1.log
+          git commit -m "testnet: Onyx adversary run results" || echo "no changes"
+          git push
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: onyx-results
+          path: adversary/results-onyx-1.*
