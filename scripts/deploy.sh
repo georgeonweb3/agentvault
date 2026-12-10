@@ -21,12 +21,24 @@ deploy_one() {
   cp "$REPO_DIR/$name"/*.gno "$STAGE/$name/"
   printf 'module = "%s"\ngno = "0.9"\n' "$path" > "$STAGE/$name/gnomod.toml"
   echo "== addpkg $path (chain $AV_CHAINID, remote $AV_REMOTE)"
-  printf '%s\n' "$AV_PASS" | gnokey maketx addpkg \
+  # Idempotent: re-runs after a successful deploy must not die on
+  # "package already exists" — the realm on chain is the same code.
+  local out rc=0
+  out="$(printf '%s\n' "$AV_PASS" | gnokey maketx addpkg \
     -home "$AV_KEYHOME" -insecure-password-stdin \
     -pkgpath "$path" -pkgdir "$STAGE/$name" \
     -gas-fee "$AV_GAS_FEE" -gas-wanted 120000000 \
     -broadcast -chainid "$AV_CHAINID" -remote "$AV_REMOTE" \
-    "$OWNER_KEY"
+    "$OWNER_KEY" 2>&1)" || rc=$?
+  echo "$out"
+  if [ "$rc" -ne 0 ]; then
+    if echo "$out" | grep -q "package already exists"; then
+      echo "== $path already deployed, skipping addpkg"
+      return 0
+    fi
+    echo "DEPLOY $path FAILED rc=$rc"
+    return "$rc"
+  fi
 }
 
 echo "Owner: $OWNER_ADDR"
