@@ -40,7 +40,7 @@ jobs:
           mkdir -p ../keys
           for pair in "av-owner:$AV_OWNER_MNEMONIC" "av-agent:$AV_AGENT_MNEMONIC" "av-vendor:$AV_VENDOR_MNEMONIC" "av-attacker:$AV_ATTACKER_MNEMONIC"; do
             name="${pair%%:*}"; mnemonic="${pair#*:}"
-            printf 'agentvault-test\nagentvault-test\n%s\n' "$mnemonic" | gnokey add -home ../keys -insecure-password-stdin -recover "$name"
+            printf '%s\nagentvault-test\nagentvault-test\n' "$mnemonic" | gnokey add -home ../keys -insecure-password-stdin -recover "$name"
           done
           gnokey list -home ../keys
 
