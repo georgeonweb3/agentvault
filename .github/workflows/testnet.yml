@@ -56,13 +56,13 @@ jobs:
         env:
           AV_REMOTE: https://rpc.onyx.testnets.gno.land:443
           AV_CHAINID: onyx-1
-        run: scripts/deploy.sh
+        run: bash scripts/deploy.sh
 
       - name: Run adversary suite on Onyx
         env:
           AV_REMOTE: https://rpc.onyx.testnets.gno.land:443
           AV_CHAINID: onyx-1
-        run: adversary/run_adversary.sh
+        run: bash adversary/run_adversary.sh
 
       - name: Commit results
         run: |
