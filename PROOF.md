@@ -53,37 +53,32 @@ premined test accounts, addpkg deploy, adversary script). Full table:
   Per-tx costs: deposit 1,000,500 · legit 1,106,500 · refusals
   1,082,800–1,115,400 · naive drain 1,001,000 ugnot.
 
-## 3. Onyx testnet — BLOCKED from this shell, pre-staged
+## 3. Onyx testnet — DONE 2026-12-10
 
-Attempted 2026-12-10 ~10:14–10:30 UTC:
+Completed 2026-12-10: owner + agent faucet-funded (100 GNOT each);
+both realms deployed to Onyx-1; adversary suite executed on testnet
+via GitHub Actions (run
+[48636984676](https://github.com/georgeonweb3/agentvault/actions/runs/48636984676),
+2026-12-10T20:14:47Z). Full results with tx hashes:
+[adversary/results-onyx-1.md](adversary/results-onyx-1.md).
 
-- Faucet: `faucet.gno.land` → Onyx faucet is hCaptcha-gated
-  (`gnofaucet` captcha middleware, confirmed in source). A shell-only
-  agent cannot complete hCaptcha; this is a browser step.
-- RPC egress: `curl https://rpc.onyx.testnets.gno.land/status` timed
-  out 9/9 attempts (25s and 90s timeouts); `gnokey query` fails with
-  `tls: first record does not look like a TLS handshake` (VM egress
-  proxy stall). Hazen public RPC and `rpc.latest.testnets.gno.land`
-  stall identically.
+Headline: attacker extracted **0 ugnot across 4/4 guarded attempts**;
+legitimate spends extracted 1,000,000 ugnot to the named vendor; the
+same key drained the naive vault's full 5,000,000 ugnot. Guarded end
+balance 4,000,000 ugnot, naive 0, 6 refusals recorded onchain.
 
-Pre-staged completion path (no code changes needed):
+Realm links:
+`https://onyx.testnets.gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault`
+and `…/naivevault`.
 
-1. Browser: fund owner `g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly`
-   (~50 GNOT) and agent `g19krr03hktfmnqr4yzq4lnk7e2xp9n67c6c2ejh`
-   (~20 GNOT) at https://faucet.gno.land (Onyx).
-2. Push this repo to GitHub; set the four `AV_*_MNEMONIC` secrets
-   (testnet-only throwaway keys, in `../keys/*.mnemonic.txt`).
-3. Dispatch `.github/workflows/testnet.yml` — it deploys both realms,
-   runs the adversary suite on Onyx, and commits
-   `adversary/results-onyx-1.md` with testnet tx hashes.
-4. Realm links will be:
-   `https://onyx.testnets.gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault`
-   and `…/naivevault`.
-
-Kill criterion check (thesis: deployed + adversary recorded by Dec 16):
-local-chain proof recorded Dec 10; testnet step is two external actions
-(faucet captcha + workflow dispatch), both completable well before
-Dec 16.
+Historical note (how it was unblocked): the build shell could not
+reach the Onyx RPC (egress proxy stall) and the faucet is
+hCaptcha-gated, so funding + execution ran through a browser session
+and GitHub Actions. Six CI runs were needed: gnokey stdin order, a
+missing exec bit, a silent step failure, a non-idempotent deploy, and
+two Onyx RPC timeouts — each fixed in the workflow/scripts (commits
+aaefca1, 17ca1b2, d8a93d7, 890857b, 84c2c50, ec24e9d). Kill criterion
+(deployed + adversary recorded by Dec 16) met on Dec 10.
 
 ## 4. gnomcp — live-verified
 

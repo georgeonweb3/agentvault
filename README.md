@@ -98,7 +98,7 @@ refusal/spend record is a few hundred bytes.
 |---|---|
 | Realm code, mandate logic, refusal log | **Real** — idiomatic Gno v1.8, 12 unit tests pass (`gno test`) |
 | Adversary run + tx hashes in this README | **Real transactions on a local gnodev chain** (`dev`), same realm bytecode, same keys, same script as testnet |
-| Onyx testnet deployment | **Pending one external step**: faucet funding is hCaptcha-gated and this build environment's egress to `rpc.onyx.testnets.gno.land` stalls; deploy + adversary scripts are pre-staged and chain-parameterised (see PROOF.md) |
+| Onyx testnet deployment | **Done 2026-12-10** — both realms live on Onyx-1; adversary suite executed on testnet via CI (run 48636984676), results in [adversary/results-onyx-1.md](adversary/results-onyx-1.md): attacker extracted **0 ugnot across 4/4 guarded attempts**, 6 refusals onchain, naive vault drained 5,000,000 ugnot by the same key |
 | GNOT | Testnet/local only; no mainnet value anywhere |
 | gnomcp reads | Real MCP JSON-RPC client code; writes via gnokey (documented in client/README.md) |
 | Mainnet readiness | Needs: multisig/owner-key custody story, mandate-change delay tuning, storage-deposit accounting for unbounded refusal log growth, audit |
