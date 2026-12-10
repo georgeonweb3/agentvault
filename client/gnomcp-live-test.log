@@ -1,0 +1,30 @@
+# gnomcp live client test — 2026-12-10T10:33:41Z, local gnodev chain dev, during adversary run
+
+[via gnomcp] GetMandate()
+<untrusted_content kind="eval" source="gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault">
+(true bool)
+("g19krr03hktfmnqr4yzq4lnk7e2xp9n67c6c2ejh" .uverse.address)
+(500000 int64)
+(1000000 int64)
+(100006 int64)
+(9 int64)
+(1000000 int64)
+(0 int64)
+</untrusted_content>
+[via gnomcp] Balance()
+<untrusted_content kind="eval" source="gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault">
+(4000000 int64)
+</untrusted_content>
+[via gnomcp] Totals()
+<untrusted_content kind="eval" source="gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault">
+(5000000 int64)
+(1000000 int64)
+(0 int64)
+(5 int64)
+(2400000 int64)
+</untrusted_content>
+
+[via gnomcp] RefusalCount()
+gno_eval: vm/qeval: unable to call RPC method abci_query, unable to send request, Post "http://127.0.0.1:26657": dial tcp 127.0.0.1:26657: connect: connection refused
+[via gnomcp] Render("refusals")
+gno_eval: vm/qeval: unable to call RPC method abci_query, unable to send request, Post "http://127.0.0.1:26657": dial tcp 127.0.0.1:26657: connect: connection refused
