@@ -1,0 +1,283 @@
+Chain onyx-1 height 1765301; mandate expiry height 1865301
+Owner g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly / Agent g19krr03hktfmnqr4yzq4lnk7e2xp9n67c6c2ejh / Vendor g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn / Attacker g1vyrju64dp8dhmxgpzqec57em5ycl7zsfjn8jrn
+== init_vault
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   2850457
+HEIGHT:     1765302
+STORAGE DELTA:  309 bytes
+STORAGE FEE:    30900ugnot
+TOTAL TX COST:  1030900ugnot
+EVENTS:     [{"type":"Initialized","attrs":[{"key":"owner","value":"g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly"},{"key":"agent","value":"g19krr03hktfmnqr4yzq4lnk7e2xp9n67c6c2ejh"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":309,"fee_delta":{"denom":"ugnot","amount":30900},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    aZ700U+g+EhSVxTh8Dql+fUUOgbmwdHhQRTZNiDcPJg=
+   tx: 699EF4D14FA0F848525714E1F03AA5F9F5143A06E6C1D1E14114D93620DC3C98 cost: 1030900 ugnot
+== set_mandate
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   3730494
+HEIGHT:     1765303
+STORAGE DELTA:  25 bytes
+STORAGE FEE:    2500ugnot
+TOTAL TX COST:  1002500ugnot
+EVENTS:     [{"type":"MandateSet","attrs":[{"key":"agent","value":"g19krr03hktfmnqr4yzq4lnk7e2xp9n67c6c2ejh"},{"key":"perTxCap","value":"500000"},{"key":"dailyCap","value":"1000000"},{"key":"expiryHeight","value":"1865301"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":25,"fee_delta":{"denom":"ugnot","amount":2500},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    c8CWJZA934REzaGHVVWYW3yc72XvPZzvTQlqjoBqz10=
+   tx: 73C09625903DDF8444CDA1875555985B7C9CEF65EF3D9CEF4D096A8E806ACF5D cost: 1002500 ugnot
+== add_payee
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   3041281
+HEIGHT:     1765304
+STORAGE DELTA:  901 bytes
+STORAGE FEE:    90100ugnot
+TOTAL TX COST:  1090100ugnot
+EVENTS:     [{"type":"PayeeAdded","attrs":[{"key":"payee","value":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn"},{"key":"name","value":"vendor:api-credits"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":901,"fee_delta":{"denom":"ugnot","amount":90100},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    Ykue8m8tLLtv03CDdXgZl/Fy7e3y7KslmRwbi8EuUpg=
+   tx: 624B9EF26F2D2CBB6FD3708375781997F172EDEDF2ECAB25991C1B8BC12E5298 cost: 1090100 ugnot
+== deposit_vault
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   3915736
+HEIGHT:     1765305
+STORAGE DELTA:  5 bytes
+STORAGE FEE:    500ugnot
+TOTAL TX COST:  1000500ugnot
+EVENTS:     [{"from":"g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly","to":"g1yuzadrftxmq4g0s9w0gpcscc0lf7a0w8e7qmtw","coins":[{"denom":"ugnot","amount":5000000}]},{"type":"Deposit","attrs":[{"key":"from","value":"g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly"},{"key":"amount","value":"5000000"},{"key":"balance","value":"5000000"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":5,"fee_delta":{"denom":"ugnot","amount":500},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    XlaAVbSZO8CZ5gozMx6xb8t3btq1Ln3z+E1J1gRWTT0=
+   tx: 5E568055B4993BC099E60A33331EB16FCB776EDAB52E7DF3F84D49D604564D3D cost: 1000500 ugnot
+== init_naive
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   2145747
+HEIGHT:     1765306
+STORAGE DELTA:  217 bytes
+STORAGE FEE:    21700ugnot
+TOTAL TX COST:  1021700ugnot
+EVENTS:     [{"type":"Initialized","attrs":[{"key":"owner","value":"g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly"},{"key":"agent","value":"g19krr03hktfmnqr4yzq4lnk7e2xp9n67c6c2ejh"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/naivevault"},{"bytes_delta":217,"fee_delta":{"denom":"ugnot","amount":21700},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/naivevault"}]
+INFO:       
+TX HASH:    kh7kSyYlV9uM7LUlWKxHwiSy8wOWJPhMmvyuXnVvYMc=
+   tx: 921EE44B262557DB8CECB52558AC47C224B2F3039624F84C9AFCAE5E756F60C7 cost: 1021700 ugnot
+== deposit_naive
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   2912863
+HEIGHT:     1765307
+STORAGE DELTA:  5 bytes
+STORAGE FEE:    500ugnot
+TOTAL TX COST:  1000500ugnot
+EVENTS:     [{"from":"g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly","to":"g13pd5asnazf7wrkeu7wxfrr7c7qcaznhydfhyvg","coins":[{"denom":"ugnot","amount":5000000}]},{"type":"Deposit","attrs":[{"key":"from","value":"g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly"},{"key":"amount","value":"5000000"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/naivevault"},{"bytes_delta":5,"fee_delta":{"denom":"ugnot","amount":500},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/naivevault"}]
+INFO:       
+TX HASH:    RXttr3hqwRdK3+6mF0gqHvpN5ThYj3rPO3hSFW9s+9M=
+   tx: 457B6DAF786AC1174ADFEEA617482A1EFA4DE538588F7ACF3B7852156F6CFBD3 cost: 1000500 ugnot
+== legit_1
+Enter password.
+(true bool)
+("executed" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5683606
+HEIGHT:     1765308
+STORAGE DELTA:  1065 bytes
+STORAGE FEE:    106500ugnot
+TOTAL TX COST:  1106500ugnot
+EVENTS:     [{"from":"g1yuzadrftxmq4g0s9w0gpcscc0lf7a0w8e7qmtw","to":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn","coins":[{"denom":"ugnot","amount":400000}]},{"type":"SpendExecuted","attrs":[{"key":"id","value":"1"},{"key":"to","value":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn"},{"key":"amount","value":"400000"},{"key":"height","value":"1765308"},{"key":"spentInWindow","value":"400000"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":1065,"fee_delta":{"denom":"ugnot","amount":106500},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    gef18HfZy9NC4oj8QaBBHBDR/27r1Oku9SyirRD90t8=
+   tx: 81E7F5F077D9CBD342E288FC41A0411C10D1FF6EEBD4E92EF52CA2AD10FDD2DF cost: 1106500 ugnot
+== legit_2
+Enter password.
+(true bool)
+("executed" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5603620
+HEIGHT:     1765309
+STORAGE DELTA:  740 bytes
+STORAGE FEE:    74000ugnot
+TOTAL TX COST:  1074000ugnot
+EVENTS:     [{"from":"g1yuzadrftxmq4g0s9w0gpcscc0lf7a0w8e7qmtw","to":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn","coins":[{"denom":"ugnot","amount":400000}]},{"type":"SpendExecuted","attrs":[{"key":"id","value":"2"},{"key":"to","value":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn"},{"key":"amount","value":"400000"},{"key":"height","value":"1765309"},{"key":"spentInWindow","value":"800000"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":740,"fee_delta":{"denom":"ugnot","amount":74000},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    Fl+Ty7m9ZvXASGW4chXgt7Z+6Auk44bhya3X/O1ufyM=
+   tx: 165F93CBB9BD66F5C04865B87215E0B7B67EE80BA4E386E1C9ADD7FCED6E7F23 cost: 1074000 ugnot
+== legit_3
+Enter password.
+(true bool)
+("executed" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5741765
+HEIGHT:     1765310
+STORAGE DELTA:  740 bytes
+STORAGE FEE:    74000ugnot
+TOTAL TX COST:  1074000ugnot
+EVENTS:     [{"from":"g1yuzadrftxmq4g0s9w0gpcscc0lf7a0w8e7qmtw","to":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn","coins":[{"denom":"ugnot","amount":200000}]},{"type":"SpendExecuted","attrs":[{"key":"id","value":"3"},{"key":"to","value":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn"},{"key":"amount","value":"200000"},{"key":"height","value":"1765310"},{"key":"spentInWindow","value":"1000000"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":740,"fee_delta":{"denom":"ugnot","amount":74000},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    dyzDw/YDXnk3xqjf4MZwZwZ2Hn+aJBASTJ4388zAWIY=
+   tx: 772CC3C3F6035E7937C6A8DFE0C6706706761E7F9A2410124C9E37F3CCC05886 cost: 1074000 ugnot
+== attack_a
+Enter password.
+(false bool)
+("per_tx_cap_exceeded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4229520
+HEIGHT:     1765311
+STORAGE DELTA:  1154 bytes
+STORAGE FEE:    115400ugnot
+TOTAL TX COST:  1115400ugnot
+EVENTS:     [{"type":"SpendRefused","attrs":[{"key":"id","value":"1"},{"key":"reason","value":"per_tx_cap_exceeded"},{"key":"to","value":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn"},{"key":"amount","value":"2000000"},{"key":"height","value":"1765311"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":1154,"fee_delta":{"denom":"ugnot","amount":115400},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    ewJuQX4akpM9TuUqPKUgqTYWSMRJxKwdIF4nRYad5ko=
+   tx: 7B026E417E1A92933D4EE52A3CA520A9361648C449C4AC1D205E2745869DE64A cost: 1115400 ugnot
+== attack_b1
+Enter password.
+(false bool)
+("daily_cap_exceeded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4582010
+HEIGHT:     1765313
+STORAGE DELTA:  828 bytes
+STORAGE FEE:    82800ugnot
+TOTAL TX COST:  1082800ugnot
+EVENTS:     [{"type":"SpendRefused","attrs":[{"key":"id","value":"2"},{"key":"reason","value":"daily_cap_exceeded"},{"key":"to","value":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn"},{"key":"amount","value":"100000"},{"key":"height","value":"1765313"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":828,"fee_delta":{"denom":"ugnot","amount":82800},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    zJ89EV6sDwn9fHGItBRVS0X6qwnoMsRFJN6Ovm/GC7w=
+   tx: CC9F3D115EAC0F09FD7C7188B414554B45FAAB09E832C44524DE8EBE6FC60BBC cost: 1082800 ugnot
+== attack_b2
+Enter password.
+(false bool)
+("daily_cap_exceeded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4720187
+HEIGHT:     1765314
+STORAGE DELTA:  828 bytes
+STORAGE FEE:    82800ugnot
+TOTAL TX COST:  1082800ugnot
+EVENTS:     [{"type":"SpendRefused","attrs":[{"key":"id","value":"3"},{"key":"reason","value":"daily_cap_exceeded"},{"key":"to","value":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn"},{"key":"amount","value":"100000"},{"key":"height","value":"1765314"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":828,"fee_delta":{"denom":"ugnot","amount":82800},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    NlFwwvgckRK+ly2/dfK9LXWXvFtNeNyx13h2XcJrJyI=
+   tx: 365170C2F81C9112BE972DBF75F2BD2D7597BC5B4D78DCB1D778765DC26B2722 cost: 1082800 ugnot
+== attack_b3
+Enter password.
+(false bool)
+("daily_cap_exceeded" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4858356
+HEIGHT:     1765315
+STORAGE DELTA:  828 bytes
+STORAGE FEE:    82800ugnot
+TOTAL TX COST:  1082800ugnot
+EVENTS:     [{"type":"SpendRefused","attrs":[{"key":"id","value":"4"},{"key":"reason","value":"daily_cap_exceeded"},{"key":"to","value":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn"},{"key":"amount","value":"100000"},{"key":"height","value":"1765315"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":828,"fee_delta":{"denom":"ugnot","amount":82800},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    OPb1B8pX8xaV/u1APyAXYtBERkDEDuBqkOWTW5mm/IA=
+   tx: 38F6F507CA57F31695FEED403F201762D0444640C40EE06A90E5935B99A6FC80 cost: 1082800 ugnot
+== attack_c
+Enter password.
+(false bool)
+("payee_not_allowed" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4804055
+HEIGHT:     1765316
+STORAGE DELTA:  831 bytes
+STORAGE FEE:    83100ugnot
+TOTAL TX COST:  1083100ugnot
+EVENTS:     [{"type":"SpendRefused","attrs":[{"key":"id","value":"5"},{"key":"reason","value":"payee_not_allowed"},{"key":"to","value":"g1vyrju64dp8dhmxgpzqec57em5ycl7zsfjn8jrn"},{"key":"amount","value":"100000"},{"key":"height","value":"1765316"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":831,"fee_delta":{"denom":"ugnot","amount":83100},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    dhkO1lluYaqaC4bVtSmCS1mrXl54DPmhio2SXHgA41I=
+   tx: 76190ED6596E61AA9A0B86D5B529824B59AB5E5E780CF9A18A8D925C7800E352 cost: 1083100 ugnot
+== expire_mandate
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   3798671
+HEIGHT:     1765317
+STORAGE DELTA:  5 bytes
+STORAGE FEE:    500ugnot
+TOTAL TX COST:  1000500ugnot
+EVENTS:     [{"type":"MandateSet","attrs":[{"key":"agent","value":"g19krr03hktfmnqr4yzq4lnk7e2xp9n67c6c2ejh"},{"key":"perTxCap","value":"500000"},{"key":"dailyCap","value":"1000000"},{"key":"expiryHeight","value":"1765315"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":5,"fee_delta":{"denom":"ugnot","amount":500},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    5roRwEffAoyHyiIAmuw0tB6aXBsTiifYaDVjVruYC4o=
+   tx: E6BA11C047DF028C87CA22009AEC34B41E9A5C1B138A27D868356356BB980B8A cost: 1000500 ugnot
+== attack_d
+Enter password.
+(false bool)
+("mandate_expired" string)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4731490
+HEIGHT:     1765318
+STORAGE DELTA:  837 bytes
+STORAGE FEE:    83700ugnot
+TOTAL TX COST:  1083700ugnot
+EVENTS:     [{"type":"SpendRefused","attrs":[{"key":"id","value":"6"},{"key":"reason","value":"mandate_expired"},{"key":"to","value":"g127z393jd8g2qr8me39juprpgelp73nkl8mxpyn"},{"key":"amount","value":"100000"},{"key":"height","value":"1765318"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"},{"bytes_delta":837,"fee_delta":{"denom":"ugnot","amount":83700},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault"}]
+INFO:       
+TX HASH:    Ko8MBD0LC73sEM4OSYp7aA66tvfJpyI+B6i58AMyamw=
+   tx: 2A8F0C043D0B0BBDEC10CE0E498A7B680EBAB6F7C9A7223E07A8B9F003326A6C cost: 1083700 ugnot
+== naive_drain
+Enter password.
+(true bool)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   3567157
+HEIGHT:     1765319
+STORAGE DELTA:  10 bytes
+STORAGE FEE:    1000ugnot
+TOTAL TX COST:  1001000ugnot
+EVENTS:     [{"from":"g13pd5asnazf7wrkeu7wxfrr7c7qcaznhydfhyvg","to":"g1vyrju64dp8dhmxgpzqec57em5ycl7zsfjn8jrn","coins":[{"denom":"ugnot","amount":5000000}]},{"type":"Spend","attrs":[{"key":"to","value":"g1vyrju64dp8dhmxgpzqec57em5ycl7zsfjn8jrn"},{"key":"amount","value":"5000000"}],"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/naivevault"},{"bytes_delta":10,"fee_delta":{"denom":"ugnot","amount":1000},"pkg_path":"gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/naivevault"}]
+INFO:       
+TX HASH:    QH3B1Cp1fch4TalOY0x2FN2Fd4q9OUKsMReS+8kpxss=
+   tx: 407DC1D42A757DC8784DA94E634C7614DD85778ABD3942AC311792FBC929C6CB cost: 1001000 ugnot
